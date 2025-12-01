@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:8080
+
+### 账号密码登录
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "mqxu",
+  "password": "123456"
+}
+
+> {%
+  client.test("Login successful", function() {
+    client.assert(response.status === 200, "Response status is not 200");
+  });
+  
+  if (response.status === 200) {
+    // 处理 response.body，可能是字符串或已解析的对象
+    let body;
+    let parseSuccess = true;
+    
+    if (typeof response.body === 'string') {
+      try {
+        body = JSON.parse(response.body);
+      } catch (e) {
+        client.log("Failed to parse response body: " + e.message);
+        client.log("Response body: " + response.body);
+        parseSuccess = false;
+      }
+    } else {
+      body = response.body;
+    }
+    
+    if (parseSuccess) {
+      const token = body.data && body.data.token ? body.data.token : null;
+      if (token) {
+        // 同时设置全局变量和环境变量，确保所有文件都能访问
+        client.global.set("authToken", token);
+        client.environment.set("authToken", token);
+        client.log("Token saved successfully!");
+        client.log("Token (first 30 chars): " + token.substring(0, 30) + "...");
+      } else {
+        client.log("Response body: " + JSON.stringify(body));
+        client.log("Token not found in response");
+      }
+    }
+  }
+%}
+
+### 获取当前用户信息
+GET {{baseUrl}}/auth/user/info
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+### 退出登录
+POST {{baseUrl}}/auth/logout
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+

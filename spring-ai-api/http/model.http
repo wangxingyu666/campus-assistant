@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:8080
+
+### 获取模型列表
+GET {{baseUrl}}/model/list
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+### 获取当前默认模型
+GET {{baseUrl}}/model/current
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+### 切换模型
+POST {{baseUrl}}/model/switch
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "model": "qwen-plus"
+}
+
+

@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:8080
+
+### 课程推荐
+POST {{baseUrl}}/ai/recommend/courses
+Content-Type: application/json
+
+{
+  "userLevel": "中级",
+  "completedCourses": [
+    "Java 基础",
+    "Spring 入门"
+  ]
+}
+

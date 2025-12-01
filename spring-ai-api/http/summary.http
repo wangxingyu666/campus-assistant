@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:8080
+
+### 课程总结
+POST {{baseUrl}}/ai/summary/course
+Content-Type: application/json
+
+{
+  "courseContent": "Spring Boot 是一个简化 Spring 应用开发的框架..."
+}
+
+### 思维导图（Markdown）
+POST {{baseUrl}}/ai/summary/mindmap
+Content-Type: application/json
+
+{
+  "courseContent": "Java 集合框架包括 List、Set、Map..."
+}
+

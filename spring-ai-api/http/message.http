@@ -1,0 +1,19 @@
+### 发送消息（支持 SSE 流式返回）
+POST {{baseUrl}}/message/send
+Content-Type: application/json
+Accept: text/event-stream
+Authorization: Bearer {{authToken}}
+
+{
+  "sessionId": 2,
+  "content": "帮我总结一下今天的会议纪要",
+  "modelName": "qwen-turbo",
+  "webSearch": false,
+  "deepThinking": false,
+  "longThinking": false,
+  "attachments": [
+    "https://example.com/file1.pdf"
+  ]
+}
+
+

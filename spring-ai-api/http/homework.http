@@ -1,0 +1,11 @@
+@baseUrl = http://localhost:8080
+
+### 作业点评
+POST {{baseUrl}}/ai/homework/review
+Content-Type: application/json
+
+{
+  "taskDescription": "实现 Java 冒泡排序",
+  "studentAnswer": "public class BubbleSort { ... }"
+}
+

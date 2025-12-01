@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:8080
+@question = 介绍一下 Spring Boot
+@model = qwen-plus
+@imageUrl = https://public-cdn-oss.mosoteach.cn/mssvc/cover/2025/9/4722aa2a1b3af05c06b5575e7c9c9563.png
+
+### 普通问答（纯文本返回）
+GET {{baseUrl}}/ai/qna/ask?question={{question}}
+Accept: text/plain
+
+### 流式问答（SSE，IDE 将追加展示）
+GET {{baseUrl}}/ai/qna/ask/stream?question={{question}}
+Accept: text/event-stream
+
+### 联网搜索
+GET {{baseUrl}}/ai/qna/web-search?question={{question}}
+Accept: text/event-stream
+
+### 切换模型
+GET {{baseUrl}}/ai/qna/switch-model?model={{model}}
+Accept: text/plain
+
+### 图片分析（URL 方式，SSE 流式返回）
+GET {{baseUrl}}/ai/qna/image/analyze/url?prompt=帮我描述图片内容&imageUrl={{imageUrl}}
+Accept: text/event-stream
+
